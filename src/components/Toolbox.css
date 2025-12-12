@@ -1,0 +1,196 @@
+.toolbox {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+  overflow-y: auto;
+}
+
+.toolbox-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.toolbox-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.25rem 0;
+}
+
+.toolbox-header p {
+  color: #64748b;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.tools-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tool-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.tool-item:hover {
+  border-color: var(--tool-color);
+  background: #f8fafc;
+}
+
+.tool-item.active {
+  border-color: var(--tool-color);
+  background: rgba(79, 70, 229, 0.05);
+  box-shadow: 0 0 0 1px var(--tool-color);
+}
+
+.tool-icon {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.tool-content {
+  flex: 1;
+}
+
+.tool-label {
+  display: block;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.875rem;
+  margin-bottom: 2px;
+}
+
+.tool-desc {
+  display: block;
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.active-tool-info {
+  background: #f0f9ff;
+  border: 1px solid #0ea5e9;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.active-tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.clear-tool-btn {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.clear-tool-btn:hover {
+  background: #0284c7;
+}
+
+.active-tool-details {
+  font-size: 0.75rem;
+  color: #334155;
+}
+
+.active-tool-details strong {
+  color: #1e293b;
+}
+
+.active-tool-details p {
+  margin: 0.25rem 0 0 0;
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.toolbox-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.usage-tips h4 {
+  font-size: 0.875rem;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.usage-tips ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.usage-tips li {
+  color: #64748b;
+  font-size: 0.75rem;
+  padding: 0.125rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.usage-tips li:before {
+  content: "•";
+  color: #4f46e5;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .toolbox {
+    padding: 0.75rem;
+    height: 230px;
+  }
+  .toolbox-footer{
+    display: none;
+  }
+  
+  .tool-item {
+    padding: 0.5rem;
+  }
+  
+  .tool-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,570 @@
+.field-wrapper {
+  position: absolute;
+  border-radius: 6px;
+  cursor: move;
+  user-select: none;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  min-width: 60px;
+  min-height: 40px;
+  border: 1px dashed rgba(100, 116, 139, 0.3);
+  background-color: transparent;
+}
+
+.field-wrapper:hover {
+  border: 1px dashed rgba(100, 116, 139, 0.6);
+  background-color: rgba(248, 250, 252, 0.3);
+  z-index: 200;
+}
+
+.field-wrapper.selected {
+  border: 2px solid;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.field-wrapper.dragging {
+  opacity: 0.8;
+  cursor: grabbing;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.field-wrapper.resizing {
+  cursor: nwse-resize;
+}
+
+/* Field content */
+.field-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Signature field */
+.signature-field {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.signature-icon {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: #4f46e5;
+}
+
+.signature-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.signature-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Text field */
+.text-field {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.text-value {
+  font-size: 0.9rem;
+  color: #1e293b;
+  font-weight: 500;
+  word-break: break-word;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.text-placeholder {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Image field */
+.image-field {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-icon {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: #f59e0b;
+}
+
+.image-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.uploaded-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Date field */
+.date-field {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.date-value {
+  font-size: 0.9rem;
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.date-placeholder {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* Radio field */
+.radio-field {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.radio-button {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8b5cf6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: white;
+  background: white;
+}
+
+.radio-button.checked {
+  background-color: #8b5cf6;
+}
+
+.radio-label {
+  font-size: 0.9rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* Field type label - only visible when selected */
+.field-type-label {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.field-wrapper.selected .field-type-label {
+  opacity: 1;
+}
+
+/* DELETE BUTTON - Only visible when selected */
+.delete-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: white;
+  border: 2px solid white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  opacity: 0;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.field-wrapper.selected .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.2);
+}
+
+/* RESIZE HANDLES - Only visible when selected */
+.resize-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border: 2px solid;
+  border-radius: 50%;
+  cursor: nwse-resize;
+  z-index: 1001;
+  opacity: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.field-wrapper.selected .resize-handle {
+  opacity: 1;
+}
+
+.resize-handle.nw {
+  top: -6px;
+  left: -6px;
+  cursor: nw-resize;
+}
+
+.resize-handle.ne {
+  top: -6px;
+  right: -6px;
+  cursor: ne-resize;
+}
+
+.resize-handle.sw {
+  bottom: -6px;
+  left: -6px;
+  cursor: sw-resize;
+}
+
+.resize-handle.se {
+  bottom: -6px;
+  right: -6px;
+  cursor: se-resize;
+}
+
+/* Size indicator - only visible when selected */
+.size-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  font-size: 0.6rem;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.field-wrapper.selected .size-indicator {
+  opacity: 1;
+}
+
+/* Coordinate indicator - only visible when selected */
+.coordinate-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  font-size: 0.6rem;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.field-wrapper.selected .coordinate-indicator {
+  opacity: 1;
+}
+
+/* EDITOR MODAL improvements */
+.field-editor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(2px);
+}
+
+.field-editor {
+  background: white;
+  border-radius: 12px;
+  width: 450px;
+  max-width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editor-header {
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.editor-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.close-editor {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.close-editor:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.editor-content {
+  padding: 25px;
+}
+
+.editor-content h4 {
+  margin: 0 0 20px 0;
+  color: #1e293b;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.editor-content textarea,
+.editor-content input[type="text"],
+.editor-content input[type="date"],
+.editor-content input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  transition: border-color 0.2s;
+}
+
+.editor-content textarea:focus,
+.editor-content input[type="text"]:focus,
+.editor-content input[type="date"]:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.editor-content textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.signature-editor,
+.text-editor,
+.image-editor,
+.date-editor,
+.radio-editor {
+  margin-bottom: 25px;
+}
+
+.signature-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.draw-signature-btn,
+.upload-signature-btn,
+.btn-save,
+.btn-clear {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-block;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.draw-signature-btn,
+.upload-signature-btn {
+  flex: 1;
+  background: #4f46e5;
+  color: white;
+}
+
+.draw-signature-btn:hover,
+.upload-signature-btn:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.btn-save {
+  background: #10b981;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #0da271;
+}
+
+.btn-clear {
+  background: #ef4444;
+  color: white;
+  margin-left: 10px;
+}
+
+.btn-clear:hover {
+  background: #dc2626;
+}
+
+.editor-footer {
+  padding: 20px;
+  border-top: 1px solid #e2e8f0;
+  text-align: right;
+  background: #f8fafc;
+  border-radius: 0 0 12px 12px;
+}
+
+.current-signature,
+.current-image,
+.text-preview,
+.date-preview,
+.radio-preview {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 4px solid #4f46e5;
+}
+
+.current-signature p,
+.current-image p {
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  color: #475569;
+}
+
+.radio-input-group label,
+.checkbox-group label {
+  display: block;
+  margin-bottom: 15px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.radio-input-group input[type="text"] {
+  margin-top: 5px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #4f46e5;
+}
+
+.preview-radio {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #8b5cf6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+  background: white;
+}
+
+.preview-radio.checked {
+  background-color: #8b5cf6;
+}
