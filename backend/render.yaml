@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pdf-signature-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL
+        value: https://pdf-signature-demo.netlify.app
+    healthCheckPath: /api/health

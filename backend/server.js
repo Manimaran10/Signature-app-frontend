@@ -8,6 +8,8 @@ const path = require('path');
 require('dotenv').config();
 const multer = require('multer');
 
+
+
 const storage = multer.memoryStorage();
 const upload = multer({ 
   storage: storage,
@@ -29,25 +31,44 @@ const upload = multer({
 });
 
 const app = express();
+const isProduction = process.env.NODE_ENV === 'production';
 const PORT = process.env.PORT || 10000;
 
 // MIDDLEWARE
 
 const corsOptions = {
   origin: function (origin, callback) {
-    const allowedOrigins = process.env.FRONTEND_URL 
-      ? process.env.FRONTEND_URL.split(',')
-      : ['http://localhost:5173', 'http://localhost:3000'];
-    
-    // Allow requests with no origin
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.indexOf(origin) !== -1 || allowedOrigins.includes('*')) {
-      callback(null, true);
-    } else {
-      console.log('CORS blocked origin:', origin);
-      callback(new Error('Not allowed by CORS'));
+    // Development: Allow localhost and no origin
+    if (!isProduction) {
+      const devOrigins = ['http://localhost:5173', 'http://localhost:3000'];
+      if (!origin || devOrigins.includes(origin)) {
+        return callback(null, true);
+      }
     }
+    
+    // Production: Strict checking
+    if (isProduction) {
+      const prodOrigins = process.env.FRONTEND_URL 
+        ? process.env.FRONTEND_URL.split(',')
+        : [];
+      
+      // Require origin in production
+      if (!origin) {
+        console.log('Production request with no origin blocked');
+        return callback(new Error('Origin required'), false);
+      }
+      
+      if (prodOrigins.includes(origin)) {
+        return callback(null, true);
+      } else {
+        console.log('Production CORS blocked:', origin);
+        console.log('Allowed:', prodOrigins);
+        return callback(new Error('Not allowed by CORS'), false);
+      }
+    }
+    
+    // Default deny
+    callback(new Error('CORS error'), false);
   },
   credentials: true,
   optionsSuccessStatus: 200,
