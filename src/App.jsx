@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Toolbox from './components/Toolbox';
-import PdfViewer from './components/PdfViewer';
+// import PdfViewer from './components/PdfViewer';
 import './App.css';
 import SimplePdfViewer from './components/SimplePdfViewer';
 
