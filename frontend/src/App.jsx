@@ -150,7 +150,7 @@ if (pdfFile && pdfFile.size > 0) {
     setSignStatus('Sending to backend for signing...');
     
     // Send to backend
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:10000/api';
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:10000';
     
     const response = await fetch(`${API_URL}/sign-pdf`, {
       method: 'POST',
